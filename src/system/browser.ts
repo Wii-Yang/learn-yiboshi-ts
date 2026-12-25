@@ -36,7 +36,7 @@ export async function createBrowser(options: BrowserOptions = { headless: true }
   chromeOptions.addArguments('--disable-renderer-backgrounding');
   chromeOptions.addArguments('--window-size=1600,1000');
   if (options.headless) {
-    chromeOptions.addArguments('--headless=new');
+    // chromeOptions.addArguments('--headless=new');
   }
   if (options.muteAudio) {
     chromeOptions.addArguments('--mute-audio');
