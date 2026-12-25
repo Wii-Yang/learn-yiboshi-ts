@@ -1,6 +1,6 @@
 import { By, error, type WebDriver, type WebElement } from 'selenium-webdriver';
 import type User from '../user/index.ts';
-import { getRedirectURLByButton } from './utils.ts';
+import { closeDialog, getRedirectURLByButton } from './utils.ts';
 import { createBrowserByURL } from '../system/browser.ts';
 
 const TEST_LOAD_TIMEOUT = 30 * 1000;
@@ -193,7 +193,7 @@ async function closeResultsDialog(browser: WebDriver): Promise<void> {
   const closeButtons: WebElement[] = await browser.findElements(By.className('sbd_qding'));
   for (let i = 0; i < closeButtons.length; i++) {
     if (!(await isVisible(closeButtons[i]!))) continue;
-    await clickElement(browser, closeButtons[i]!);
+    await clickElement(browser, closeButtons[i]!, true);
     await browser.sleep(CLICK_SETTLE_TIME);
     return;
   }
@@ -203,7 +203,7 @@ async function closeResultsDialog(browser: WebDriver): Promise<void> {
   );
   for (let i = confirmButtons.length - 1; i >= 0; i--) {
     if (!(await isVisible(confirmButtons[i]!))) continue;
-    await clickElement(browser, confirmButtons[i]!);
+    await clickElement(browser, confirmButtons[i]!, true);
     await browser.sleep(CLICK_SETTLE_TIME);
     return;
   }
@@ -341,7 +341,8 @@ async function scrollToQuestion(browser: WebDriver, question: WebElement): Promi
   await browser.sleep(CLICK_SETTLE_TIME);
 }
 
-async function clickElement(browser: WebDriver, element: WebElement): Promise<void> {
+async function clickElement(browser: WebDriver, element: WebElement, isDialogButton = false): Promise<void> {
+  if (!isDialogButton) await closeDialog(browser);
   await browser.executeScript('arguments[0].scrollIntoView({ block: "center" });', element);
   await browser.sleep(200);
   await element.click();

@@ -171,11 +171,13 @@ export async function closeDialog(browser: WebDriver): Promise<void> {
 }
 
 async function safeClick(browser: WebDriver, element: WebElement): Promise<void> {
+  await closeDialog(browser);
   try {
     await browser.executeScript('arguments[0].scrollIntoView({ block: "center", inline: "center" });', element);
     await element.click();
   } catch (clickError) {
     if (isClickFallbackError(clickError)) {
+      await closeDialog(browser);
       await browser.actions({ async: true }).move({ origin: element }).click().perform();
       return;
     }

@@ -256,6 +256,7 @@ export async function changeVideoClarity(browser: WebDriver): Promise<void> {
   const elSwitch: WebElement = await vmQingxi.findElement(By.className('el-switch'));
   const switchClassName: string = await elSwitch.getAttribute('class');
   if (switchClassName.search('is-checked') >= 0) {
+    await closeDialog(browser);
     await elSwitch.click();
   }
 }
@@ -805,12 +806,14 @@ function normalizeDialogMessage(message: string): string {
 }
 
 async function safeClick(browser: WebDriver, element: WebElement): Promise<void> {
+  await closeDialog(browser);
   try {
     await browser.executeScript('arguments[0].scrollIntoView({ block: "center", inline: "center" });', element);
     await element.click();
   } catch (clickError) {
     if (isClickFallbackError(clickError)) {
       try {
+        await closeDialog(browser);
         await browser.actions({ async: true }).move({ origin: element }).click().perform();
         return;
       } catch (actionClickError) {

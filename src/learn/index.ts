@@ -54,6 +54,7 @@ async function startLearn(user: User) {
       const courseTitle: string = await course.getText();
 
       try {
+        await closeDialog(browser);
         await browser.executeScript('arguments[0].scrollIntoView(false);', course);
         await course.click();
 

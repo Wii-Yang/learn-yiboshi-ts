@@ -32,6 +32,7 @@ async function getProjectList(nupm_right: WebElement): Promise<WebElement[]> {
     const input: WebElement = input_list[i]!;
     const input_type: string = await input.getAttribute('value');
     if (input_type === '搜索') {
+      await closeDialog(nupm_right.getDriver());
       await nupm_right.getDriver().executeScript('arguments[0].scrollIntoView(false);', input);
       await input.click();
       break;
@@ -79,6 +80,7 @@ export async function learnContinueCourse(browser: WebDriver, user: User): Promi
       const nupmr_title: WebElement = nupmr_title__list[i]!;
       const nupmr_title__text: string = await nupmr_title.getText();
       if (nupmr_title__text === '我的项目') {
+        await closeDialog(browser);
         await browser.executeScript('arguments[0].scrollIntoView(false);', nupmr_title);
         await nupmr_title.click();
         console.log('已切换到“我的项目”');
@@ -98,6 +100,7 @@ export async function learnContinueCourse(browser: WebDriver, user: User): Promi
         const nupmrm_case__label_text: string = await nupmrm_case__label.getText();
 
         if (nupmrm_case__label_text === '学习中' || nupmrm_case__label_text === '未学习') {
+          await closeDialog(browser);
           await browser.executeScript('arguments[0].scrollIntoView(false);', nupmrm_case__label);
           await nupmrm_case__label.click();
           projectList = await getProjectList(nupm_right);
