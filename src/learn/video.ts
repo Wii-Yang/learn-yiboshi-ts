@@ -313,9 +313,7 @@ async function isCompleted(browser: WebDriver): Promise<boolean> {
   return false;
 }
 
-async function readProgressRequirement(
-  browser: WebDriver,
-): Promise<{ required: number; completed: number } | null> {
+async function readProgressRequirement(browser: WebDriver): Promise<{ required: number; completed: number } | null> {
   try {
     const videoDabiao: WebElement = await browser.findElement(By.css('.video_main .vm .vm_star .video_dabiao'));
     const videoDabiaoText: string = await videoDabiao.getText();

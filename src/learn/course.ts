@@ -220,7 +220,7 @@ export async function learnOtherCourse(browser: WebDriver, user: User): Promise<
 
             // 考试
             try {
-              await examination(td[7]!, course_name, user);
+              await examination(td[6]!, course_name, user);
             } catch (examError) {
               if (!(examError instanceof ExamBlockedByVideoError)) {
                 throw examError;
@@ -231,7 +231,7 @@ export async function learnOtherCourse(browser: WebDriver, user: User): Promise<
 
             try {
               // 播放视频
-              await playVideo(td[6]!, course_name, user);
+              await playVideo(td[5]!, course_name, user);
 
               console.log(`完成【${course_name}】课程学习\n`);
             } finally {
