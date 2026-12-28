@@ -91,6 +91,11 @@ async function getQuestionGroups(browser: WebDriver): Promise<QuestionGroups> {
   const questionGroups: QuestionGroups = { choice: [], multipleChoice: [], judging: [] };
 
   for (let i = 0; i < testTypeList.length; i++) {
+    if (i === 0) {
+      // 第一次答题时增加 20 秒的等待时间
+      await browser.sleep(20 * 1000);
+    }
+
     const ttTitle: WebElement = await testTypeList[i]!.findElement(By.className('tt_title'));
     const title: string = await ttTitle.getText();
     const questions: WebElement[] = await testTypeList[i]!.findElements(By.className('ttm_cell'));
